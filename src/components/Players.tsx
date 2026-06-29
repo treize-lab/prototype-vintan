@@ -1,81 +1,140 @@
 import { useState } from 'react';
-import { CheckCircle, Clock, Activity, ChevronRight } from 'lucide-react';
+import { CheckCircle, Activity, ChevronRight } from 'lucide-react';
+import ImageModal from './ImageModal';
+import TafeKubo from '../assets/images/signed_players/Tafe_Kubo.jpeg';
+import TonySamuel from '../assets/images/signed_players/Tony_samuel_Kakou.jpeg';
+import ChristKangah from '../assets/images/signed_players/Christ_Kangah.jpeg';
+import YohouAxel from '../assets/images/signed_players/Yohou_Axel.jpeg';
+import NoeMoiseAtto from '../assets/images/signed_players/Noé-moise_Atto.jpeg';
+import MomoOuattara from '../assets/images/signed_players/Momo_Ouattara.jpeg';
+import StefenBosso from '../assets/images/signed_players/Stefen_Bosso.jpeg';
+import Training1 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.57.jpeg';
+import Training2 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (11).jpeg';
+import Training3 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (3).jpeg';
+import Training4 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (5).jpeg';
+import Training5 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (8).jpeg';
+import Training6 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58 (1).jpeg';
+import Training7 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58.jpeg';
 
-type Category = 'signed' | 'training' | 'trials';
+type Category = 'signed' | 'training';
+
+const signedPlayers = [
+  {
+    name: 'Tafe Kubo',
+    detail: '16-year-old right winger — signed to Fuenlabrada CF via Vintana Agency. One of our youngest success stories, discovered and placed into a competitive Spanish third division environment.',
+    club: 'Fuenlabrada CF — Spain',
+    country: '🇪🇸',
+    img: TafeKubo,
+  },
+  {
+    name: 'Tony Samuel Kakou',
+    detail: 'Discovered in the Cocody suburbs by Vintana Agency. Successfully joined the Frosinone Academy in Italy, affiliate of the Serie B club.',
+    club: 'Frosinone Calcio Academy — Italy',
+    country: '🇮🇹',
+    img: TonySamuel,
+  },
+  {
+    name: 'Christ Kangah',
+    detail: '19-year-old French player followed by Vintana Agency, with trials at Alverca (Portugal) and Palencia (Spain). Now a professional footballer in Albania.',
+    club: 'Professional Club — Albania',
+    country: '🇦🇱',
+    img: ChristKangah,
+  },
+  {
+    name: 'Noe-Moise Atto',
+    detail: 'Ivorian/Canadian dual nationality. In a development program coordinated by Vintana Agency, continuing strong preparation for European competition.',
+    club: 'Development Program — Europe',
+    country: '🌍',
+    img: NoeMoiseAtto,
+  },
+  {
+    name: 'Momo Ouattara',
+    detail: '24-year-old currently active in the Spanish third division with the Fuenlabrada team, benefiting from Vintana Agency’s ongoing support and career management.',
+    club: 'Fuenlabrada CF — Spain',
+    country: '🇪🇸',
+    img: MomoOuattara,
+  },
+  {
+    name: 'Stefen Bosso',
+    detail: 'A talented prospect supported by Vintana Agency, with professional trials in Spain and growing European exposure.',
+    club: 'Professional Track — Europe',
+    country: '🌍',
+    img: StefenBosso,
+  },
+];
+
+const trainingPlayers = [
+  {
+    name: 'Yohou Axel',
+    detail: 'Currently progressing through an intensive training path coordinated by Vintana Agency with a focus on development and exposure.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: YohouAxel,
+  },
+  {
+    name: 'Training Prospect #1',
+    detail: 'Currently in a high-level training program organized by Vintana Agency for professional exposure.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training1,
+  },
+  {
+    name: 'Training Prospect #2',
+    detail: 'A promising talent in development, supported through targeted coaching and club outreach.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training2,
+  },
+  {
+    name: 'Training Prospect #3',
+    detail: 'Working on technical and tactical progression under Vintana Agency’s training structure.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training3,
+  },
+  {
+    name: 'Training Prospect #4',
+    detail: 'Preparing for professional trials with a focus on speed, strength, and match-readiness.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training4,
+  },
+  {
+    name: 'Training Prospect #5',
+    detail: 'Recently selected for an intensive development squad and receiving international exposure.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training5,
+  },
+  {
+    name: 'Training Prospect #6',
+    detail: 'A rising talent currently followed by Vintana Agency specialists for future placement.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training6,
+  },
+  {
+    name: 'Training Prospect #7',
+    detail: 'Undergoing a professional preparation path designed to connect with clubs and scouts.',
+    club: 'Training Camp — Europe',
+    country: '🌍',
+    img: Training7,
+  },
+];
 
 const categories: { id: Category; label: string; icon: typeof CheckCircle; count: number }[] = [
-  { id: 'signed', label: 'Signed Players', icon: CheckCircle, count: 3 },
-  { id: 'training', label: 'In Training', icon: Activity, count: 2 },
-  { id: 'trials', label: 'Past Trials', icon: Clock, count: 3 },
+  { id: 'signed', label: 'Signed Players', icon: CheckCircle, count: signedPlayers.length },
+  { id: 'training', label: 'In Training', icon: Activity, count: trainingPlayers.length },
 ];
 
 const players: Record<Category, { name: string; detail: string; club: string; country: string; img: string }[]> = {
-  signed: [
-    {
-      name: 'Tafe Kubo',
-      detail: '16-year-old right winger — signed to Fuenlabrada CF via Vintana Agency. One of our youngest success stories, discovered and placed into a competitive Spanish third division environment.',
-      club: 'Fuenlabrada CF — Spain',
-      country: '🇪🇸',
-      img: 'https://images.pexels.com/photos/3764547/pexels-photo-3764547.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-    {
-      name: 'Tony Samuel Kakou',
-      detail: 'Discovered in the Cocody suburbs by Vintana Agency. Successfully joined the Frosinone Academy in Italy, affiliate of the Serie B club.',
-      club: 'Frosinone Calcio Academy — Italy',
-      country: '🇮🇹',
-      img: 'https://images.pexels.com/photos/1661950/pexels-photo-1661950.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-    {
-      name: 'Christ Kangah',
-      detail: '19-year-old French player followed by Vintana Agency, with trials at Alverca (Portugal) and Palencia (Spain). Now a professional footballer in Albania.',
-      club: 'Professional Club — Albania',
-      country: '🇦🇱',
-      img: 'https://images.pexels.com/photos/3621106/pexels-photo-3621106.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-  ],
-  training: [
-    {
-      name: 'Yohou Axel',
-      detail: 'Ivorian/Canadian dual nationality. Currently on trial with Alverca B in Portugal, showcasing his abilities in a competitive European environment coordinated by Vintana Agency.',
-      club: 'Alverca B — Portugal',
-      country: '🇵🇹',
-      img: 'https://images.pexels.com/photos/3621106/pexels-photo-3621106.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-    {
-      name: 'Momo Ouattara',
-      detail: '24-year-old currently active in the Spanish third division with the Fuenlabrada team, benefiting from Vintana Agency\'s ongoing support and career management.',
-      club: 'Fuenlabrada CF — Spain',
-      country: '🇪🇸',
-      img: 'https://images.pexels.com/photos/1661950/pexels-photo-1661950.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-  ],
-  trials: [
-    {
-      name: 'Stephen BOSSO',
-      detail: 'Participated in a two-week professional trial with FC Leganés via Vintana Agency. A concrete experience with one of Spain\'s competitive clubs, fully organized by our team.',
-      club: 'FC Leganés — Spain (Trial)',
-      country: '🇪🇸',
-      img: 'https://images.pexels.com/photos/3764547/pexels-photo-3764547.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-    {
-      name: 'NOUFOU Traoré',
-      detail: 'Trial in the Spanish third division, playing for Alcorcon B. Organized and supervised by Vintana Agency, demonstrating our reach within the competitive Spanish football pyramid.',
-      club: 'AD Alcorcón B — Spain (Trial)',
-      country: '🇪🇸',
-      img: 'https://images.pexels.com/photos/3621106/pexels-photo-3621106.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-    {
-      name: 'Other Prospects',
-      detail: 'Several players from Ivory Coast, South Africa, and across Africa have participated in professional trials organized by Vintana Agency, with over 20 successful visa applications managed.',
-      club: 'Multiple European Clubs',
-      country: '🌍',
-      img: 'https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=400',
-    },
-  ],
+  signed: signedPlayers,
+  training: trainingPlayers,
 };
 
 export default function Players() {
   const [active, setActive] = useState<Category>('signed');
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
 
   const badgeClass = {
     signed: 'badge-signed',
@@ -140,7 +199,7 @@ export default function Players() {
           {players[active].map((p) => (
             <div key={p.name} className="card-dark overflow-hidden group">
               {/* Image */}
-              <div className="relative h-52 overflow-hidden">
+              <div className="relative h-52 overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: p.img, alt: p.name })}>
                 <img
                   src={p.img}
                   alt={p.name}
@@ -195,6 +254,13 @@ export default function Players() {
           </div>
         </div>
       </div>
+
+      <ImageModal
+        isOpen={!!selectedImage}
+        src={selectedImage?.src || ''}
+        alt={selectedImage?.alt || ''}
+        onClose={() => setSelectedImage(null)}
+      />
     </section>
   );
 }

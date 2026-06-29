@@ -49,6 +49,34 @@ export default function InternationalTrials() {
           </p>
         </div>
 
+        {/* MY CHANCE program */}
+        <div className="mb-16 p-8 md:p-10 border border-yellow-500/20" style={{ background: 'linear-gradient(135deg, rgba(201,162,39,0.08), rgba(201,162,39,0.02))' }}>
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="h-px w-10 bg-yellow-500/60" />
+            <h3 className="font-serif text-2xl text-white">MY CHANCE</h3>
+            <div className="h-px w-10 bg-yellow-500/60" />
+          </div>
+
+          <p className="text-white/70 text-sm leading-relaxed mb-4">
+            MY CHANCE is a program exclusively dedicated to amateur football players seeking a real opportunity to showcase their talent in the professional football world.
+          </p>
+          <p className="text-white/70 text-sm leading-relaxed mb-4">
+            Developed by our team in partnership with more than 20 clubs across Europe and the Middle East, the program offers amateur players the opportunity to participate in professional trials lasting from one to four weeks. Our partner clubs are located in Spain, Portugal, Italy, France, the United Arab Emirates, and several other countries.
+          </p>
+          <p className="text-white/70 text-sm leading-relaxed mb-4">
+            The mission of MY CHANCE is to provide talented amateur players with a genuine pathway to professional football. During their trial period, players train in a professional environment, work alongside high-level teams, and gain valuable exposure in front of club officials, coaches, and international scouts.
+          </p>
+          <p className="text-white/70 text-sm leading-relaxed mb-4">
+            The program is exclusively reserved for amateur players and operates on a paid basis. Regardless of a player’s level, age, or background, MY CHANCE offers everyone the opportunity to prove themselves in a professional setting and maximize their chances of being discovered.
+          </p>
+          <p className="text-white/70 text-sm leading-relaxed mb-4">
+            For nearly a year, we have been actively developing this project across Africa. To date, more than 20 players from countries including Côte d’Ivoire, South Africa, Rwanda, Cameroon, Togo, Morocco, and several others have successfully attended trials with our partner clubs in Spain, Italy, Portugal, and the United Arab Emirates.
+          </p>
+          <p className="text-white/70 text-sm leading-relaxed">
+            Beyond organizing football trials, MY CHANCE provides comprehensive administrative support throughout the entire process. Our agency assists players with visa applications, travel documentation, and all necessary administrative procedures. Thanks to our expertise and personalized guidance, we have achieved a visa approval rate of up to 95%, particularly for Schengen countries. Our mission is simple: to give every ambitious amateur player a genuine chance to pursue a professional football career.
+          </p>
+        </div>
+
         {/* Stats banner */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
           {[

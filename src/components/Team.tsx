@@ -1,11 +1,18 @@
+import { useState } from 'react';
 import { Linkedin, Briefcase, Scale, Calculator, Megaphone, Monitor } from 'lucide-react';
+import ImageModal from './ImageModal';
+import KakouYao from '../assets/images/our_team/Kakou_Yao_Severin.png';
+import KalouaZogbo from '../assets/images/our_team/Kaloua_Zogbo.png';
+import EmmanuellaDjedji from '../assets/images/our_team/Emmanuella_Djedji.png';
+import DorianeSogou from '../assets/images/our_team/Doriane_Sogou.png';
+import Design from '../assets/images/our_team/design.jpeg';
 
 const team = [
   {
     name: 'Kakou Yao Séverin',
     role: 'CEO & Player Agent',
     icon: Briefcase,
-    img: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400',
+    img: KakouYao,
     responsibilities: [
       'Founder and CEO of Vintana Agency',
       'International strategy development',
@@ -18,7 +25,7 @@ const team = [
     name: 'Kaloua Zogbo Pha',
     role: 'Legal Advisor',
     icon: Scale,
-    img: 'https://images.pexels.com/photos/1516680/pexels-photo-1516680.jpeg?auto=compress&cs=tinysrgb&w=400',
+    img: KalouaZogbo,
     responsibilities: [
       'Legal advisor for Vintana Agency',
       'Contract drafting & verification',
@@ -31,7 +38,7 @@ const team = [
     name: 'Emmanuella Djedji',
     role: 'Financial Assistant',
     icon: Calculator,
-    img: 'https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400',
+    img: EmmanuellaDjedji,
     responsibilities: [
       'Administrative & financial support',
       'Payment & invoice monitoring',
@@ -44,7 +51,7 @@ const team = [
     name: 'Doriane Sogou',
     role: 'Executive Secretary & Communication',
     icon: Megaphone,
-    img: 'https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=400',
+    img: DorianeSogou,
     responsibilities: [
       'Appointment & schedule management',
       'Meeting organization & coordination',
@@ -57,7 +64,7 @@ const team = [
     name: 'Lukasz Salm',
     role: 'Digital & Social Media Partner',
     icon: Monitor,
-    img: 'https://images.pexels.com/photos/1040880/pexels-photo-1040880.jpeg?auto=compress&cs=tinysrgb&w=400',
+    img: Design,
     responsibilities: [
       'Digital communication & social media',
       'International online presence',
@@ -69,6 +76,7 @@ const team = [
 ];
 
 export default function Team() {
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
   return (
     <section id="team" className="py-28" style={{ background: 'var(--black)' }}>
       <div className="max-w-7xl mx-auto px-6">
@@ -92,7 +100,7 @@ export default function Team() {
         {/* CEO featured */}
         <div className="mb-8 flex flex-col lg:flex-row gap-0 overflow-hidden border border-yellow-500/20 group"
           style={{ background: 'var(--black-3)' }}>
-          <div className="lg:w-80 h-64 lg:h-auto overflow-hidden">
+          <div className="lg:w-80 h-64 lg:h-auto overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: team[0].img, alt: team[0].name })}>
             <img
               src={team[0].img}
               alt={team[0].name}
@@ -134,7 +142,7 @@ export default function Team() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {team.slice(1).map(({ name, role, icon: Icon, img, responsibilities }) => (
             <div key={name} className="card-dark overflow-hidden group">
-              <div className="h-48 overflow-hidden">
+              <div className="h-48 overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: img, alt: name })}>
                 <img
                   src={img}
                   alt={name}
@@ -162,6 +170,13 @@ export default function Team() {
           ))}
         </div>
       </div>
+
+      <ImageModal
+        isOpen={!!selectedImage}
+        src={selectedImage?.src || ''}
+        alt={selectedImage?.alt || ''}
+        onClose={() => setSelectedImage(null)}
+      />
     </section>
   );
 }

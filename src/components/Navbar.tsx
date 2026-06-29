@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import logo from '../assets/images/logo.jpeg';
 
 const links = [
   { label: 'About', href: '#about' },
@@ -32,12 +33,7 @@ export default function Navbar() {
         {/* Logo */}
         <a href="#hero" className="flex items-center gap-3 group">
           <div className="relative">
-            <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="21,2 40,38 2,38" fill="none" stroke="#C9A227" strokeWidth="1.5"/>
-              <circle cx="21" cy="14" r="5" fill="#C9A227" opacity="0.9"/>
-              <path d="M14 28 Q21 20 28 28" stroke="#C9A227" strokeWidth="1.5" fill="none"/>
-              <circle cx="21" cy="10" r="2.5" fill="#C9A227"/>
-            </svg>
+            <img src={logo} alt="Vintana Agency logo" className="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-full border border-yellow-500/20 flex-shrink-0" />
           </div>
           <div>
             <div className="text-white font-serif text-xl font-bold tracking-widest leading-none group-hover:text-yellow-400 transition-colors">
