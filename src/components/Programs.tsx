@@ -1,4 +1,8 @@
 import { Flag, Tent, Eye, TrendingUp } from 'lucide-react';
+import Prog1 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.57.jpeg';
+import Prog2 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (11).jpeg';
+import Prog3 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (3).jpeg';
+import Prog4 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (5).jpeg';
 
 const programs = [
   {
@@ -7,7 +11,7 @@ const programs = [
     subtitle: 'Access to Professional Clubs',
     desc: 'Organized trials with our network of partner clubs across Europe. We handle every detail — club coordination, logistics, and player preparation — so you can focus entirely on performing at your best.',
     features: ['Club selection & matching', '1–4 week trial periods', 'Full logistical support', 'Post-trial negotiations'],
-    img: 'https://images.pexels.com/photos/3621106/pexels-photo-3621106.jpeg?auto=compress&cs=tinysrgb&w=600',
+    img: Prog1,
   },
   {
     icon: Tent,
@@ -15,7 +19,7 @@ const programs = [
     subtitle: 'Elite Training Environment',
     desc: 'Professional training camps organized throughout the season, allowing players to train at an elite level and showcase their abilities directly to scouts and club representatives.',
     features: ['Professional coaching staff', 'Match sessions with scouts present', 'Physical & technical evaluation', 'Video analysis & feedback'],
-    img: 'https://images.pexels.com/photos/1661950/pexels-photo-1661950.jpeg?auto=compress&cs=tinysrgb&w=600',
+    img: Prog2,
   },
   {
     icon: Eye,
@@ -23,7 +27,7 @@ const programs = [
     subtitle: 'Visibility to Decision Makers',
     desc: 'Football events and matches organized in front of scouts, club directors and investors. Our showcase events are designed to maximize each player\'s visibility within the professional football world.',
     features: ['Open trial events', 'Club-attended showcase matches', 'Media & video coverage', 'Direct club introductions'],
-    img: 'https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=600',
+    img: Prog3,
   },
   {
     icon: TrendingUp,
@@ -31,7 +35,7 @@ const programs = [
     subtitle: 'Long-Term Career Support',
     desc: 'Personalized support and career management for players at every stage of their journey. From initial profile building to contract negotiation, we are by your side at every step.',
     features: ['Career orientation & planning', 'Profile & video creation', 'Ongoing club negotiations', 'Legal & contract support'],
-    img: 'https://images.pexels.com/photos/3764547/pexels-photo-3764547.jpeg?auto=compress&cs=tinysrgb&w=600',
+    img: Prog4,
   },
 ];
 

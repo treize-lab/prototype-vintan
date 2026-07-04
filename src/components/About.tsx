@@ -1,4 +1,5 @@
 import { Target, Eye, Users, Globe } from 'lucide-react';
+import LogoImage from '../assets/images/logo.jpeg';
 
 const pillars = [
   { icon: Eye, title: 'Showcase Talent', desc: 'We give players the platform to demonstrate their abilities to professional clubs and scouts worldwide.' },
@@ -17,8 +18,8 @@ export default function About() {
           <div className="flex-shrink-0 relative w-full max-w-sm mx-auto lg:mx-0">
             <div className="relative z-10">
               <img
-                src="https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Football player training"
+                src={LogoImage}
+                alt="Logo de Vintana Agency"
                 className="w-full h-80 object-cover"
                 style={{ filter: 'contrast(1.05)' }}
               />
