@@ -6,7 +6,7 @@ import Partner2 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 
 import Partner3 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (10).jpeg';
 import Partner4 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (12).jpeg';
 import Partner5 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (6).jpeg';
-import PartnerPsg from '../assets/images/partnership/nos_parteraires.jpeg';
+import PartnerPsg from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (7).jpeg';
 
 const partnerClubs = [
   { name: 'UD Sanse', country: 'Spain', league: '3ª RFEF', desc: 'Partenariat sportif centré sur l’identification de talents, les stages et les opportunités d’essai en Espagne.', img: Partner1 },
