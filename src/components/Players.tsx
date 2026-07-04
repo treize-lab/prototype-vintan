@@ -199,11 +199,11 @@ export default function Players() {
           {players[active].map((p) => (
             <div key={p.name} className="card-dark overflow-hidden group">
               {/* Image */}
-              <div className="relative h-52 overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: p.img, alt: p.name })}>
+              <div className="relative h-56 sm:h-64 lg:h-72 overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: p.img, alt: p.name })}>
                 <img
                   src={p.img}
                   alt={p.name}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 30%, transparent)' }} />
 

@@ -6,7 +6,6 @@ import Partner2 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 
 import Partner3 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (10).jpeg';
 import Partner4 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (12).jpeg';
 import Partner5 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (6).jpeg';
-import Partner6 from '../assets/images/partnership/WhatsApp Image 2026-06-26 at 10.47.59 (7).jpeg';
 import PartnerPsg from '../assets/images/partnership/nos_parteraires.jpeg';
 
 const partnerClubs = [

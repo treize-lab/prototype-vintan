@@ -1,3 +1,5 @@
+import NetworkImage from '../assets/images/our_team/design.jpeg';
+
 export default function Hero() {
   return (
     <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
@@ -99,8 +101,8 @@ export default function Hero() {
             <div className="absolute -inset-6 border border-yellow-500/10 pointer-events-none" />
 
             <img
-              src="https://images.pexels.com/photos/3621106/pexels-photo-3621106.jpeg?auto=compress&cs=tinysrgb&w=600"
-              alt="Football player"
+              src={NetworkImage}
+              alt="International network"
               className="w-full h-96 object-cover grayscale"
               style={{ filter: 'grayscale(30%) contrast(1.1)' }}
             />

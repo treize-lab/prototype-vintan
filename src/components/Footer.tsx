@@ -1,14 +1,14 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
+  { label: 'À propos', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Players', href: '#players' },
-  { label: 'Partnerships', href: '#partnerships' },
-  { label: 'International Trials', href: '#trials' },
-  { label: 'Programs', href: '#programs' },
-  { label: 'Team', href: '#team' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Joueurs', href: '#players' },
+  { label: 'Partenariats', href: '#partnerships' },
+  { label: 'Essais internationaux', href: '#trials' },
+  { label: 'Programmes', href: '#programs' },
+  { label: 'Équipe', href: '#team' },
+  { label: 'Nous contacter', href: '#contact' },
 ];
 
 export default function Footer() {

@@ -3,14 +3,13 @@ import { Menu, X } from 'lucide-react';
 import logo from '../assets/images/logo.jpeg';
 
 const links = [
-  { label: 'About', href: '#about' },
+  { label: 'À propos', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Players', href: '#players' },
-  { label: 'Partnerships', href: '#partnerships' },
-  { label: 'International Trials', href: '#trials' },
-  { label: 'Programs', href: '#programs' },
-  { label: 'Team', href: '#team' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Joueurs', href: '#players' },
+  { label: 'Partenariats', href: '#partnerships' },
+  { label: 'Essais internationaux', href: '#trials' },
+  { label: 'Programmes', href: '#programs' },
+  { label: 'Équipe', href: '#team' },
 ];
 
 export default function Navbar() {
@@ -29,26 +28,26 @@ export default function Navbar() {
         scrolled ? 'bg-black/95 backdrop-blur-sm shadow-lg shadow-black/50 border-b border-yellow-700/20' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <a href="#hero" className="flex items-center gap-3 group">
           <div className="relative">
-            <img src={logo} alt="Vintana Agency logo" className="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-full border border-yellow-500/20 flex-shrink-0" />
+            <img src={logo} alt="Vintana Agency logo" className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain rounded-full border border-yellow-500/20 flex-shrink-0" />
           </div>
           <div>
-            <div className="text-white font-serif text-xl font-bold tracking-widest leading-none group-hover:text-yellow-400 transition-colors">
+            <div className="text-white font-serif text-lg md:text-xl font-bold tracking-[0.18em] leading-none group-hover:text-yellow-400 transition-colors">
               VINTANA
             </div>
-            <div className="text-yellow-500/70 text-xs tracking-[0.25em] font-light mt-0.5">
+            <div className="text-yellow-500/70 text-[0.6rem] tracking-[0.3em] font-light mt-0.5">
               AGENCY
             </div>
           </div>
         </a>
 
         {/* Desktop links */}
-        <div className="hidden xl:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-5">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
+            <a key={l.href} href={l.href} className="nav-link text-xs tracking-[0.06em] px-2 py-1">
               {l.label}
             </a>
           ))}
@@ -57,14 +56,18 @@ export default function Navbar() {
         {/* CTA */}
         <a
           href="#contact"
-          className="hidden xl:block gold-btn text-xs"
+          className="hidden xl:inline-flex items-center overflow-hidden rounded-full bg-yellow-500 text-black font-semibold uppercase tracking-[0.08em] transition-all duration-300 hover:bg-yellow-400"
+          aria-label="Nous contacter"
         >
-          Contact Us
+          <span className="inline-flex items-center justify-center h-14 w-14 bg-black/10 text-2xl rounded-full">
+            ⚽
+          </span>
+          <span className="px-3 py-1 text-[0.68rem] md:text-xs">Nous contacter</span>
         </a>
 
         {/* Mobile burger */}
         <button
-          className="xl:hidden text-white p-2"
+          className="block xl:hidden text-white p-2 z-50 rounded-full bg-black/20 hover:bg-black/30"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
