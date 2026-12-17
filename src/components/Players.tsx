@@ -13,8 +13,10 @@ import YohouAxel from '../assets/images/signed_players/Yohou_Axel.jpeg';
 import NoeMoiseAtto from '../assets/images/signed_players/Noé-moise_Atto.jpeg';
 import MomoOuattara from '../assets/images/signed_players/Momo_Ouattara.jpeg';
 import StefenBosso from '../assets/images/signed_players/Stefen_Bosso.jpeg';
+import IvanMonin from '../assets/images/signed_players/Ivan.jpeg';
+import Israel from '../assets/images/signed_players/Israel.jpeg';
 
-// Ajouter ici les imports des 2 nouveaux joueurs signés
+// Ajouter ici les imports des nouveaux joueurs signés
 
 
 // ==========================================
@@ -22,14 +24,19 @@ import StefenBosso from '../assets/images/signed_players/Stefen_Bosso.jpeg';
 // ==========================================
 
 import Training1 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.57.jpeg';
-import Training2 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (11).jpeg';
-import Training3 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (3).jpeg';
-import Training4 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (5).jpeg';
-import Training5 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (8).jpeg';
-import Training6 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58 (1).jpeg';
+import Training2 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (3).jpeg';
+import Training3 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (5).jpeg';
+import Training4 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (8).jpeg';
+import Training5 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (11).jpeg';
+import Training6 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58 (1).jpeg';  
 import Training7 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58.jpeg';
 
-// Ajouter ici les imports des 6 nouveaux joueurs en formation
+import Training8 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.36.07.jpeg';
+import Training9 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.44.33.jpeg';
+import Training10 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.51.36.jpeg';
+import Training11 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.52.59.jpeg';
+import Training12 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 21.03.22.jpeg';
+import Training13 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.54.54.jpeg';
 
 
 type Category = 'signed' | 'training';
@@ -63,7 +70,7 @@ const signedPlayers = [
   },
   {
     name: 'Noe-Moise Atto',
-    detail: '',
+    detail: ' French- Canadian football player who previously developed his  football career in spain, with experience in the European football environment. vintana Agency continues to support his development and professional progression through its international network and strategic patnerships.',
     club: 'Development Program — Europe',
     country: '🌍',
     img: NoeMoiseAtto,
@@ -86,18 +93,18 @@ const signedPlayers = [
   // NOUVEAUX JOUEURS SIGNÉS
 
   {
-    name: 'New Signed Player 1',
-    detail: '',
-    club: '',
+    name: 'Ivan Monin',
+    detail: 'French football player currently playing for CD Leganés C (Spain), under the representation and career support of Vintana agency .',
+    club: 'CD Leganés C — Spain',
     country: '🌍',
-    img: null,
+    img: IvanMonin,
   },
   {
-    name: 'New Signed Player 2',
-    detail: '',
-    club: '',
-    country: '🌍',
-    img: null,
+    name: 'Israel',
+    detail: 'Football player currently undertaking a development and preparation programme with CD San Roque de Lepe (Spain), through the international support and coordination of Vintana Agency.',
+    club: 'CD San Roque de Lepe — Spain',
+    country: '🇪🇸',
+    img: Israel,
   },
 ];
 
@@ -164,49 +171,49 @@ const trainingPlayers = [
     img: Training7,
   },
 
-  // NOUVEAUX JOUEURS EN FORMATION
+  // SIX NOUVEAUX JOUEURS EN FORMATION
 
   {
-    name: 'New Training Player 1',
-    detail: '',
+    name: 'Samassi Axel Junior',
+    detail: 'Football player currently undertaking a trial with Estoril Praia, a club competing in the Portuguese Primeira Liga (First Division), through the international network and coordination of Vintana Agency.',
     club: '',
     country: '🌍',
-    img: null,
+    img: Training8,
   },
   {
-    name: 'New Training Player 2',
-    detail: '',
+    name: 'Eliel Kangah',
+    detail: 'Coming from Ivoire Académie in Côte d’Ivoire, Eliel Kangah is currently undergoing a trial with Cádiz CF in Spain.',
     club: '',
     country: '🌍',
-    img: null,
+    img: Training9,
   },
   {
-    name: 'New Training Player 3',
-    detail: '',
+    name: 'VAHI, AMANY & BOUBA',
+    detail: 'Three promising Ivorian talents from Côte d’Ivoire are currently in Spain for a trial with UD Sanse, accompanied by the CEO of Vintana Agency.',
     club: '',
     country: '🌍',
-    img: null,
+    img: Training10,
   },
   {
-    name: 'New Training Player 4',
-    detail: '',
-    club: '',
+    name: 'SERE',
+    detail: 'Arriving from Côte d’Ivoire, Sere is currently undergoing a trial with San Roque de Lepe in Spain.',
+    club: ' San Roque de Lepe',
     country: '🌍',
-    img: null,
+    img: Training11,
   },
   {
-    name: 'New Training Player 5',
-    detail: '',
-    club: '',
+    name: 'Mitche Larry Brou ',
+    detail: 'Arriving from Côte d’Ivoire, Mitche Larry Brou is currently undergoing a trial with Juventude Desportiva Lajense (J.D. Lajense), competing in the Portuguese Fourth Division.',
+    club: 'Juventude Desportiva Lajense (J.D. Lajense)',
     country: '🌍',
-    img: null,
+    img: Training12,
   },
   {
-    name: 'New Training Player 6',
-    detail: '',
-    club: '',
+    name: 'YANNICK OUESSIAO',
+    detail: 'Coming from the Ivorian Second Division, Yannick Ouessiao is currently undergoing a trial with Cádiz CF in Spain, through Vintana Agency.',
+    club: 'Cádiz CF',
     country: '🌍',
-    img: null,
+    img: Training13,
   },
 ];
 
