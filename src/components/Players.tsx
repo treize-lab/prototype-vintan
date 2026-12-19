@@ -1,330 +1,133 @@
 import { useState } from 'react';
-import { CheckCircle, Activity, ChevronRight } from 'lucide-react';
-import ImageModal from './ImageModal';
+import { CheckCircle, Clock, Activity, ChevronRight, Camera } from 'lucide-react';
 
-// ==========================================
-// PHOTOGRAPHIES DES JOUEURS SIGNÉS
-// ==========================================
+type Category = 'signed' | 'training' | 'trials';
 
-import TafeKubo from '../assets/images/signed_players/Tafe_Kubo.jpeg';
-import TonySamuel from '../assets/images/signed_players/Tony_samuel_Kakou.jpeg';
-import ChristKangah from '../assets/images/signed_players/Christ_Kangah.jpeg';
-import YohouAxel from '../assets/images/signed_players/Yohou_Axel.jpeg';
-import NoeMoiseAtto from '../assets/images/signed_players/Noé-moise_Atto.jpeg';
-import MomoOuattara from '../assets/images/signed_players/Momo_Ouattara.jpeg';
-import StefenBosso from '../assets/images/signed_players/Stefen_Bosso.jpeg';
-import IvanMonin from '../assets/images/signed_players/Ivan.jpeg';
-import Israel from '../assets/images/signed_players/Israel.jpeg';
-
-// Ajouter ici les imports des nouveaux joueurs signés
-
-
-// ==========================================
-// PHOTOGRAPHIES DES JOUEURS EN FORMATION
-// ==========================================
-
-import Training1 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.57.jpeg';
-import Training2 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (3).jpeg';
-import Training3 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (5).jpeg';
-import Training4 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (8).jpeg';
-import Training5 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.47.59 (11).jpeg';
-import Training6 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58 (1).jpeg';  
-import Training7 from '../assets/images/in_training/WhatsApp Image 2026-06-26 at 10.53.58.jpeg';
-
-import Training8 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.36.07.jpeg';
-import Training9 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.44.33.jpeg';
-import Training10 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.51.36.jpeg';
-import Training11 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.52.59.jpeg';
-import Training12 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 21.03.22.jpeg';
-import Training13 from '../assets/images/in_training/WhatsApp Image 2026-12-10 at 20.54.54.jpeg';
-
-
-type Category = 'signed' | 'training';
-
-
-// ==========================================
-// JOUEURS SIGNÉS
-// ==========================================
-
-const signedPlayers = [
-  {
-    name: 'Tafe Kubo',
-    detail: '16-year-old right winger — signed to Fuenlabrada CF via Vintana Agency. One of our youngest success stories, discovered and placed into a competitive Spanish third division environment.',
-    club: 'Fuenlabrada CF — Spain',
-    country: '🇪🇸',
-    img: TafeKubo,
-  },
-  {
-    name: 'Tony Samuel Kakou',
-    detail: 'Discovered in the Cocody suburbs by Vintana Agency. Successfully joined the Frosinone Academy in Italy, affiliate of the Serie B club.',
-    club: 'Frosinone Calcio Academy — Italy',
-    country: '🇮🇹',
-    img: TonySamuel,
-  },
-  {
-    name: 'Christ Kangah',
-    detail: '19-year-old French player followed by Vintana Agency, with trials at Alverca (Portugal) and Palencia (Spain). Now a professional footballer in Albania.',
-    club: 'Professional Club — Albania',
-    country: '🇦🇱',
-    img: ChristKangah,
-  },
-  {
-    name: 'Noe-Moise Atto',
-    detail: ' French- Canadian football player who previously developed his  football career in spain, with experience in the European football environment. vintana Agency continues to support his development and professional progression through its international network and strategic patnerships.',
-    club: 'Development Program — Europe',
-    country: '🌍',
-    img: NoeMoiseAtto,
-  },
-  {
-    name: 'Momo Ouattara',
-    detail: '24-year-old currently active in the Spanish third division with the Fuenlabrada team, benefiting from Vintana Agency’s ongoing support and career management.',
-    club: 'Fuenlabrada CF — Spain',
-    country: '🇪🇸',
-    img: MomoOuattara,
-  },
-  {
-    name: 'Stefen Bosso',
-    detail: 'A talented prospect supported by Vintana Agency, with professional trials in Spain and growing European exposure.',
-    club: 'Professional Track — Europe',
-    country: '🌍',
-    img: StefenBosso,
-  },
-
-  // NOUVEAUX JOUEURS SIGNÉS
-
-  {
-    name: 'Ivan Monin',
-    detail: 'French football player currently playing for CD Leganés C (Spain), under the representation and career support of Vintana agency .',
-    club: 'CD Leganés C — Spain',
-    country: '🌍',
-    img: IvanMonin,
-  },
-  {
-    name: 'Israel',
-    detail: 'Football player currently undertaking a development and preparation programme with CD San Roque de Lepe (Spain), through the international support and coordination of Vintana Agency.',
-    club: 'CD San Roque de Lepe — Spain',
-    country: '🇪🇸',
-    img: Israel,
-  },
+const categories: { id: Category; label: string; icon: typeof CheckCircle; count: number }[] = [
+  { id: 'signed', label: 'Signed Players', icon: CheckCircle, count: 3 },
+  { id: 'training', label: 'In Training', icon: Activity, count: 2 },
+  { id: 'trials', label: 'Past Trials', icon: Clock, count: 3 },
 ];
 
+type Player = { name: string; detail: string; club: string; country: string; gallery: string[] };
 
-// ==========================================
-// JOUEURS EN FORMATION
-// ==========================================
+const px = (id: string, w: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
-const trainingPlayers = [
-  {
-    name: 'Yohou Axel',
-    detail: 'Currently progressing through an intensive training path coordinated by Vintana Agency with a focus on development and exposure.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: YohouAxel,
-  },
-  {
-    name: 'Training Prospect #1',
-    detail: 'Currently in a high-level training program organized by Vintana Agency for professional exposure.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training1,
-  },
-  {
-    name: 'Training Prospect #2',
-    detail: 'A promising talent in development, supported through targeted coaching and club outreach.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training2,
-  },
-  {
-    name: 'Training Prospect #3',
-    detail: 'Working on technical and tactical progression under Vintana Agency’s training structure.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training3,
-  },
-  {
-    name: 'Training Prospect #4',
-    detail: 'Preparing for professional trials with a focus on speed, strength, and match-readiness.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training4,
-  },
-  {
-    name: 'Training Prospect #5',
-    detail: 'Recently selected for an intensive development squad and receiving international exposure.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training5,
-  },
-  {
-    name: 'Training Prospect #6',
-    detail: 'A rising talent currently followed by Vintana Agency specialists for future placement.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training6,
-  },
-  {
-    name: 'Training Prospect #7',
-    detail: 'Undergoing a professional preparation path designed to connect with clubs and scouts.',
-    club: 'Training Camp — Europe',
-    country: '🌍',
-    img: Training7,
-  },
-
-  // SIX NOUVEAUX JOUEURS EN FORMATION
-
-  {
-    name: 'Samassi Axel Junior',
-    detail: 'Football player currently undertaking a trial with Estoril Praia, a club competing in the Portuguese Primeira Liga (First Division), through the international network and coordination of Vintana Agency.',
-    club: '',
-    country: '🌍',
-    img: Training8,
-  },
-  {
-    name: 'Eliel Kangah',
-    detail: 'Coming from Ivoire Académie in Côte d’Ivoire, Eliel Kangah is currently undergoing a trial with Cádiz CF in Spain.',
-    club: '',
-    country: '🌍',
-    img: Training9,
-  },
-  {
-    name: 'VAHI, AMANY & BOUBA',
-    detail: 'Three promising Ivorian talents from Côte d’Ivoire are currently in Spain for a trial with UD Sanse, accompanied by the CEO of Vintana Agency.',
-    club: '',
-    country: '🌍',
-    img: Training10,
-  },
-  {
-    name: 'SERE',
-    detail: 'Arriving from Côte d’Ivoire, Sere is currently undergoing a trial with San Roque de Lepe in Spain.',
-    club: ' San Roque de Lepe',
-    country: '🌍',
-    img: Training11,
-  },
-  {
-    name: 'Mitche Larry Brou ',
-    detail: 'Arriving from Côte d’Ivoire, Mitche Larry Brou is currently undergoing a trial with Juventude Desportiva Lajense (J.D. Lajense), competing in the Portuguese Fourth Division.',
-    club: 'Juventude Desportiva Lajense (J.D. Lajense)',
-    country: '🌍',
-    img: Training12,
-  },
-  {
-    name: 'YANNICK OUESSIAO',
-    detail: 'Coming from the Ivorian Second Division, Yannick Ouessiao is currently undergoing a trial with Cádiz CF in Spain, through Vintana Agency.',
-    club: 'Cádiz CF',
-    country: '🌍',
-    img: Training13,
-  },
-];
-
-
-// ==========================================
-// CATÉGORIES
-// ==========================================
-
-const categories: {
-  id: Category;
-  label: string;
-  icon: typeof CheckCircle;
-  count: number;
-}[] = [
-  {
-    id: 'signed',
-    label: 'Signed Players',
-    icon: CheckCircle,
-    count: signedPlayers.length,
-  },
-  {
-    id: 'training',
-    label: 'In Training',
-    icon: Activity,
-    count: trainingPlayers.length,
-  },
-];
-
-const players: Record<
-  Category,
-  {
-    name: string;
-    detail: string;
-    club: string;
-    country: string;
-    img: string | null;
-  }[]
-> = {
-  signed: signedPlayers,
-  training: trainingPlayers,
+const players: Record<Category, Player[]> = {
+  signed: [
+    {
+      name: 'Tafe Kubo',
+      detail: '16-year-old right winger — signed to Fuenlabrada CF via Vintana Agency. One of our youngest success stories, discovered and placed into a competitive Spanish third division environment.',
+      club: 'Fuenlabrada CF — Spain',
+      country: '🇪🇸',
+      gallery: ['38242315', '38242310', '30726643', '38615652', '5886522', '3764547'].map((id) => px(id, 600)),
+    },
+    {
+      name: 'Tony Samuel Kakou',
+      detail: 'Discovered in the Cocody suburbs by Vintana Agency. Successfully joined the Frosinone Academy in Italy, affiliate of the Serie B club.',
+      club: 'Frosinone Calcio Academy — Italy',
+      country: '🇮🇹',
+      gallery: ['12002150', '39102697', '29388520', '36862523', '2209/people-men-grass-sport.jpg', '1661950'].map((id) =>
+        id.includes('/') ? `https://images.pexels.com/photos/${id}?auto=compress&cs=tinysrgb&w=600` : px(id, 600)
+      ),
+    },
+    {
+      name: 'Christ Kangah',
+      detail: '19-year-old French player followed by Vintana Agency, with trials at Alverca (Portugal) and Palencia (Spain). Now a professional footballer in Albania.',
+      club: 'Professional Club — Albania',
+      country: '🇦🇱',
+      gallery: ['5247133', '5247132', '38881884', '38259007', '30542672', '3621106'].map((id) => px(id, 600)),
+    },
+  ],
+  training: [
+    {
+      name: 'Yohou Axel',
+      detail: 'Ivorian/Canadian dual nationality. Currently on trial with Alverca B in Portugal, showcasing his abilities in a competitive European environment coordinated by Vintana Agency.',
+      club: 'Alverca B — Portugal',
+      country: '🇵🇹',
+      gallery: ['38615985', '38615818', '9266451', '32228946', '39341803', '3621106'].map((id) => px(id, 600)),
+    },
+    {
+      name: 'Momo Ouattara',
+      detail: '24-year-old currently active in the Spanish third division with the Fuenlabrada team, benefiting from Vintana Agency\'s ongoing support and career management.',
+      club: 'Fuenlabrada CF — Spain',
+      country: '🇪🇸',
+      gallery: ['5246965', '5246969', '30585005', '38012152', '37980225', '1661950'].map((id) => px(id, 600)),
+    },
+  ],
+  trials: [
+    {
+      name: 'Stephen BOSSO',
+      detail: 'Participated in a two-week professional trial with FC Leganés via Vintana Agency. A concrete experience with one of Spain\'s competitive clubs, fully organized by our team.',
+      club: 'FC Leganés — Spain (Trial)',
+      country: '🇪🇸',
+      gallery: ['37926380', '29680573', '40383550', '32285250', '32190700', '3764547'].map((id) => px(id, 600)),
+    },
+    {
+      name: 'NOUFOU Traoré',
+      detail: 'Trial in the Spanish third division, playing for Alcorcon B. Organized and supervised by Vintana Agency, demonstrating our reach within the competitive Spanish football pyramid.',
+      club: 'AD Alcorcón B — Spain (Trial)',
+      country: '🇪🇸',
+      gallery: ['38120943', '38454941', '38154293', '30726640', '30726642', '3621106'].map((id) => px(id, 600)),
+    },
+    {
+      name: 'Other Prospects',
+      detail: 'Several players from Ivory Coast, South Africa, and across Africa have participated in professional trials organized by Vintana Agency, with over 20 successful visa applications managed.',
+      club: 'Multiple European Clubs',
+      country: '🌍',
+      gallery: ['1884574', '38454938', '40013103', '32285161', '38881871', '38895715'].map((id) => px(id, 600)),
+    },
+  ],
 };
-
-
-// ==========================================
-// COMPOSANT PRINCIPAL
-// ==========================================
 
 export default function Players() {
   const [active, setActive] = useState<Category>('signed');
+  const [photoIndex, setPhotoIndex] = useState(0);
 
-  const [selectedImage, setSelectedImage] = useState<{
-    src: string;
-    alt: string;
-  } | null>(null);
-
-  // GALERIE : uniquement les joueurs ayant une photo
-  const galleryImages = players[active].flatMap((player) =>
-    player.img
-      ? [{ src: player.img, alt: player.name }]
-      : []
-  );
+  const selectCategory = (id: Category) => {
+    setActive(id);
+    setPhotoIndex(0);
+  };
 
   const badgeClass = {
     signed: 'badge-signed',
     training: 'badge-trial',
+    trials: 'badge-training',
   };
 
   const badgeLabel = {
     signed: 'Signed',
     training: 'In Training',
+    trials: 'Past Trial',
   };
 
   return (
-    <section
-      id="players"
-      className="py-28"
-      style={{ background: 'var(--black-2)' }}
-    >
+    <section id="players" className="py-28" style={{ background: 'var(--black-2)' }}>
       <div className="max-w-7xl mx-auto px-6">
 
-        {/* HEADER */}
-
+        {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-3 mb-5">
             <div className="h-px w-12 bg-yellow-500 opacity-60" />
-
-            <span className="text-yellow-500 text-xs font-medium tracking-[0.3em] uppercase">
-              Our Athletes
-            </span>
-
+            <span className="text-yellow-500 text-xs font-medium tracking-[0.3em] uppercase">Our Athletes</span>
             <div className="h-px w-12 bg-yellow-500 opacity-60" />
           </div>
-
           <h2 className="section-title mb-4">
             Players Who <span>Trust Us</span>
           </h2>
-
           <p className="text-white/50 max-w-xl mx-auto font-light leading-relaxed text-sm">
             Presentation of promising players working with Vintana Agency — from initial discovery
             to professional contracts in European clubs.
           </p>
         </div>
 
-
-        {/* NAVIGATION DES CATÉGORIES */}
-
+        {/* Tab navigation */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {categories.map(({ id, label, icon: Icon, count }) => (
             <button
               key={id}
-              onClick={() => setActive(id)}
+              onClick={() => selectCategory(id)}
               className={`flex items-center gap-3 px-6 py-3 text-xs font-medium tracking-widest uppercase transition-all duration-300 ${
                 active === id
                   ? 'text-black'
@@ -333,14 +136,10 @@ export default function Players() {
               style={active === id ? { background: 'var(--gold)' } : {}}
             >
               <Icon size={14} />
-
               {label}
-
               <span
                 className={`w-5 h-5 rounded-full text-xs flex items-center justify-center ${
-                  active === id
-                    ? 'bg-black/20 text-black'
-                    : 'bg-white/10'
+                  active === id ? 'bg-black/20 text-black' : 'bg-white/10'
                 }`}
               >
                 {count}
@@ -349,134 +148,73 @@ export default function Players() {
           ))}
         </div>
 
-
-        {/* CARTES DES JOUEURS */}
-
+        {/* Player cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {players[active].map((p) => (
-            <div
-              key={p.name}
-              className="card-dark overflow-hidden group"
-            >
-
-              {/* IMAGE */}
-
-              <div
-                className={`relative h-56 sm:h-64 lg:h-72 overflow-hidden ${
-                  p.img ? 'cursor-pointer' : ''
-                }`}
-                role={p.img ? 'button' : undefined}
-                tabIndex={p.img ? 0 : undefined}
-                aria-label={p.img ? `View photos of ${p.name}` : undefined}
-                onClick={() => {
-                  if (p.img) {
-                    setSelectedImage({
-                      src: p.img,
-                      alt: p.name,
-                    });
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (p.img && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault();
-                    setSelectedImage({
-                      src: p.img,
-                      alt: p.name,
-                    });
-                  }
-                }}
-              >
-                {p.img ? (
-                  <img
-                    src={p.img}
-                    alt={p.name}
-                    className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-white/5">
-                    <div className="text-center">
-                      <Activity
-                        size={32}
-                        className="text-yellow-500/40 mx-auto mb-3"
-                      />
-                      <span className="text-white/30 text-xs tracking-widest uppercase">
-                        Photo to be added
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(0,0,0,0.8) 30%, transparent)',
-                  }}
+            <div key={p.name} className="card-dark overflow-hidden group">
+              {/* Gallery */}
+              <div className="relative h-52 overflow-hidden">
+                <img
+                  key={photoIndex}
+                  src={p.gallery[photoIndex]}
+                  alt={`${p.name} — photo ${photoIndex + 1}`}
+                  className="w-full h-full object-cover animate-[fadeIn_0.5s_ease]"
                 />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 30%, transparent)' }} />
 
-                {/* BADGE */}
-
-                <div
-                  className={`absolute top-3 right-3 px-3 py-1 text-xs font-semibold tracking-wider uppercase ${badgeClass[active]}`}
-                >
+                {/* Badge */}
+                <div className={`absolute top-3 right-3 px-3 py-1 text-xs font-semibold tracking-wider uppercase ${badgeClass[active]}`}>
                   {badgeLabel[active]}
                 </div>
 
-                {/* DRAPEAU */}
+                {/* Flag */}
+                <div className="absolute top-3 left-3 text-2xl">{p.country}</div>
 
-                <div className="absolute top-3 left-3 text-2xl">
-                  {p.country}
+                {/* Photo count */}
+                <div className="absolute bottom-3 left-3 flex items-center gap-1.5 px-2.5 py-1 text-xs text-white/90 bg-black/50 backdrop-blur-sm">
+                  <Camera size={12} className="text-yellow-500" />
+                  {p.gallery.length}
                 </div>
               </div>
 
+              {/* Thumbnails */}
+              <div className="flex gap-1.5 px-6 pt-4 overflow-x-auto">
+                {p.gallery.map((src, i) => (
+                  <button
+                    key={src}
+                    onClick={() => setPhotoIndex(i)}
+                    className={`relative flex-shrink-0 w-14 h-14 overflow-hidden transition-all duration-300 ${
+                      photoIndex === i
+                        ? 'ring-2 ring-yellow-500 opacity-100'
+                        : 'opacity-40 hover:opacity-80'
+                    }`}
+                  >
+                    <img src={src} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
 
-              {/* INFORMATIONS */}
-
+              {/* Content */}
               <div className="p-6">
                 <h3 className="font-serif text-xl font-bold text-white mb-1 group-hover:text-yellow-400 transition-colors">
                   {p.name}
                 </h3>
-
-                {p.club && (
-                  <div className="flex items-center gap-2 mb-4">
-                    <ChevronRight
-                      size={12}
-                      className="text-yellow-500 flex-shrink-0"
-                    />
-
-                    <span className="text-yellow-500/80 text-xs tracking-wider font-medium">
-                      {p.club}
-                    </span>
-                  </div>
-                )}
-
-                {p.detail && (
-                  <p className="text-white/50 text-sm leading-relaxed font-light">
-                    {p.detail}
-                  </p>
-                )}
+                <div className="flex items-center gap-2 mb-4">
+                  <ChevronRight size={12} className="text-yellow-500 flex-shrink-0" />
+                  <span className="text-yellow-500/80 text-xs tracking-wider font-medium">{p.club}</span>
+                </div>
+                <p className="text-white/50 text-sm leading-relaxed font-light">{p.detail}</p>
               </div>
             </div>
           ))}
         </div>
 
-
-        {/* STATISTIQUES */}
-
-        <div
-          className="mt-16 p-8 border border-yellow-500/15"
-          style={{ background: 'var(--black-3)' }}
-        >
+        {/* Player origin stats */}
+        <div className="mt-16 p-8 border border-yellow-500/15" style={{ background: 'var(--black-3)' }}>
           <div className="text-center mb-8">
-            <h3 className="font-serif text-2xl text-white mb-2">
-              Player Distribution
-            </h3>
-
-            <p className="text-white/40 text-xs tracking-widest">
-              Vintana Agency focuses on developing African football talents while working with international players
-            </p>
+            <h3 className="font-serif text-2xl text-white mb-2">Player Distribution</h3>
+            <p className="text-white/40 text-xs tracking-widest">Vintana Agency focuses on developing African football talents while working with international players</p>
           </div>
-
           <div className="flex flex-wrap justify-center gap-10">
             {[
               { region: 'West Africa', pct: '60%', flag: '🌍' },
@@ -487,31 +225,13 @@ export default function Players() {
             ].map(({ region, pct, flag }) => (
               <div key={region} className="text-center">
                 <div className="text-2xl mb-2">{flag}</div>
-
-                <div className="font-serif text-3xl font-bold text-yellow-500">
-                  {pct}
-                </div>
-
-                <div className="text-white/40 text-xs tracking-wider mt-1">
-                  {region}
-                </div>
+                <div className="font-serif text-3xl font-bold text-yellow-500">{pct}</div>
+                <div className="text-white/40 text-xs tracking-wider mt-1">{region}</div>
               </div>
             ))}
           </div>
         </div>
-
       </div>
-
-
-      {/* MODAL IMAGE */}
-
-      <ImageModal
-        isOpen={!!selectedImage}
-        src={selectedImage?.src || ''}
-        alt={selectedImage?.alt || ''}
-        images={galleryImages}
-        onClose={() => setSelectedImage(null)}
-      />
     </section>
   );
 }
