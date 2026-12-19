@@ -13,8 +13,8 @@ import YohouAxel from '../assets/images/signed_players/Yohou_Axel.jpeg';
 import NoeMoiseAtto from '../assets/images/signed_players/Noé-moise_Atto.jpeg';
 import MomoOuattara from '../assets/images/signed_players/Momo_Ouattara.jpeg';
 import StefenBosso from '../assets/images/signed_players/Stefen_Bosso.jpeg';
-import IvanMonin from '../assets/images/signed_players/Ivan.jpeg';
-import Israel from '../assets/images/signed_players/Israel.jpeg';
+import IvanMonin from '../assets/images/signed_players/ivan.jpeg';
+import Israel from '../assets/images/signed_players/israel.jpeg';
 
 // Ajouter ici les imports des nouveaux joueurs signés
 
@@ -362,7 +362,7 @@ export default function Players() {
               {/* IMAGE */}
 
               <div
-                className={`relative h-56 sm:h-64 lg:h-72 overflow-hidden ${
+                className={`relative h-64 sm:h-72 lg:h-80 bg-[#0a0a0a] flex items-center justify-center overflow-hidden ${
                   p.img ? 'cursor-pointer' : ''
                 }`}
                 role={p.img ? 'button' : undefined}
@@ -390,7 +390,7 @@ export default function Players() {
                   <img
                     src={p.img}
                     alt={p.name}
-                    className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                    className="w-full h-full object-contain object-center grayscale group-hover:grayscale-0 transition-all duration-700"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-white/5">
@@ -410,7 +410,7 @@ export default function Players() {
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background:
-                      'linear-gradient(to top, rgba(0,0,0,0.8) 30%, transparent)',
+                      'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 35%)',
                   }}
                 />
 
